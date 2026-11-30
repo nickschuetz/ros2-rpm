@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rosidl-cli
-Version:        4.6.9
+Version:        4.6.10
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy rosidl_cli
 
 License:        Apache-2.0
 URL:            https://github.com/ros2/rosidl
-Source0:        https://github.com/ros2/rosidl/archive/refs/tags/4.6.9.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2/rosidl/archive/refs/tags/4.6.10.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -40,7 +40,7 @@ Requires:       python3-argcomplete
 Command line tools for ROS interface generation.
 
 %prep
-%autosetup -p1 -n rosidl-4.6.9
+%autosetup -p1 -n rosidl-4.6.10
 
 %generate_buildrequires
 pushd rosidl_cli > /dev/null
@@ -86,6 +86,9 @@ popd > /dev/null
 %{install_prefix}/share/%{pkg_name}/
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 4.6.10-1
+- Sync with upstream jazzy: 4.6.10.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 4.6.9-1
 - Sync with upstream jazzy: 4.6.9.
 

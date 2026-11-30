@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rosidl-parser
-Version:        5.2.1
+Version:        5.2.2
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical rosidl_parser
 
 License:        Apache-2.0
 URL:            https://github.com/ros2/rosidl
-Source0:        https://github.com/ros2/rosidl/archive/refs/tags/5.2.1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2/rosidl/archive/refs/tags/5.2.2.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -40,7 +40,7 @@ Requires:       ros-lyrical-rosidl-adapter
 The parser for `.idl` ROS interface files.
 
 %prep
-%autosetup -p1 -n rosidl-5.2.1
+%autosetup -p1 -n rosidl-5.2.2
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -93,6 +93,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 5.2.2-1
+- Sync with upstream lyrical: 5.2.2.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 5.2.1-1
 - Sync with upstream lyrical: 5.2.1.
 

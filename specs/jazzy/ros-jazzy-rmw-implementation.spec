@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rmw-implementation
-Version:        2.15.6
+Version:        2.15.7
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy rmw_implementation
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rmw_implementation-release
-Source0:        https://github.com/ros2-gbp/rmw_implementation-release/archive/refs/tags/release/jazzy/rmw_implementation/2.15.6-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rmw_implementation-release/archive/refs/tags/release/jazzy/rmw_implementation/2.15.7-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -51,7 +51,7 @@ Requires:       ros-jazzy-rmw-fastrtps-cpp
 Proxy implementation of the ROS 2 Middleware Interface.
 
 %prep
-%autosetup -p1 -n rmw_implementation-release-release-jazzy-rmw_implementation-2.15.6-1
+%autosetup -p1 -n rmw_implementation-release-release-jazzy-rmw_implementation-2.15.7-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -98,5 +98,8 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 2.15.7-1
+- Sync with upstream jazzy: 2.15.7.
+
 * Fri May 08 2026 Nick Schuetz <nschuetz@redhat.com> - 2.15.6-1
 - Initial Fedora COPR build for ROS 2 Jazzy.

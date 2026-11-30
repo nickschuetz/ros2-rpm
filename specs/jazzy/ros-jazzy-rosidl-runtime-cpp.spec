@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rosidl-runtime-cpp
-Version:        4.6.9
+Version:        4.6.10
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy rosidl_runtime_cpp
 
 License:        Apache-2.0
 URL:            https://github.com/ros2/rosidl
-Source0:        https://github.com/ros2/rosidl/archive/refs/tags/4.6.9.tar.gz#/rosidl-%{version}.tar.gz
+Source0:        https://github.com/ros2/rosidl/archive/refs/tags/4.6.10.tar.gz#/rosidl-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -42,7 +42,7 @@ Provides definitions and templated functions for getting and working with
 rosidl typesupport types in C++.
 
 %prep
-%autosetup -p1 -n rosidl-4.6.9
+%autosetup -p1 -n rosidl-4.6.10
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -85,6 +85,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 4.6.10-1
+- Sync with upstream jazzy: 4.6.10.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 4.6.9-1
 - Sync with upstream jazzy: 4.6.9.
 

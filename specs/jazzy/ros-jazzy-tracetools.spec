@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-tracetools
-Version:        8.2.6
+Version:        8.2.7
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy tracetools
 
 License:        Apache-2.0
 URL:            https://docs.ros.org/en/rolling/p/tracetools/
-Source0:        https://github.com/ros2-gbp/ros2_tracing-release/archive/refs/tags/release/jazzy/tracetools/8.2.6-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/ros2_tracing-release/archive/refs/tags/release/jazzy/tracetools/8.2.7-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -42,7 +42,7 @@ Requires:       lttng-ust-devel
 Tracing wrapper for ROS 2.
 
 %prep
-%autosetup -p1 -n ros2_tracing-release-release-jazzy-tracetools-8.2.6-1
+%autosetup -p1 -n ros2_tracing-release-release-jazzy-tracetools-8.2.7-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -92,6 +92,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 8.2.7-1
+- Sync with upstream jazzy: 8.2.7.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 8.2.6-1
 - Sync with upstream jazzy: 8.2.6.
 
