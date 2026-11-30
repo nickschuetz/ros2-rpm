@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rosidl-runtime-py
-Version:        0.15.2
+Version:        0.15.3
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical rosidl_runtime_py
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rosidl_runtime_py-release
-Source0:        https://github.com/ros2-gbp/rosidl_runtime_py-release/archive/refs/tags/release/lyrical/rosidl_runtime_py/0.15.2-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rosidl_runtime_py-release/archive/refs/tags/release/lyrical/rosidl_runtime_py/0.15.3-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -43,7 +43,7 @@ Requires:       ros-lyrical-rosidl-parser
 Runtime utilities for working with generated ROS interfaces in Python.
 
 %prep
-%autosetup -p1 -n rosidl_runtime_py-release-release-lyrical-rosidl_runtime_py-0.15.2-3
+%autosetup -p1 -n rosidl_runtime_py-release-release-lyrical-rosidl_runtime_py-0.15.3-1
 
 # Reduce setup.py's install_requires to ['setuptools'] before the
 # auto-generated buildrequires step runs. The full list typically references
@@ -95,5 +95,8 @@ PYEOF
 %{install_prefix}/share/%{pkg_name}/
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 0.15.3-1
+- Sync with upstream lyrical: 0.15.3.
+
 * Wed Jun 03 2026 Nick Schuetz <nschuetz@redhat.com> - 0.15.2-1
 - Initial Fedora COPR build for ROS 2 Lyrical.

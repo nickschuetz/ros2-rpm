@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rmw-fastrtps-cpp
-Version:        8.4.4
+Version:        8.4.5
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy rmw_fastrtps_cpp
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rmw_fastrtps-release
-Source0:        https://github.com/ros2-gbp/rmw_fastrtps-release/archive/refs/tags/release/jazzy/rmw_fastrtps_cpp/8.4.4-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rmw_fastrtps-release/archive/refs/tags/release/jazzy/rmw_fastrtps_cpp/8.4.5-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -69,7 +69,7 @@ Implement the ROS middleware interface using eProsima FastRTPS static code
 generation in C++.
 
 %prep
-%autosetup -p1 -n rmw_fastrtps-release-release-jazzy-rmw_fastrtps_cpp-8.4.4-1
+%autosetup -p1 -n rmw_fastrtps-release-release-jazzy-rmw_fastrtps_cpp-8.4.5-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -117,6 +117,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 8.4.5-1
+- Sync with upstream jazzy: 8.4.5.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 8.4.4-1
 - Sync with upstream jazzy: 8.4.4.
 

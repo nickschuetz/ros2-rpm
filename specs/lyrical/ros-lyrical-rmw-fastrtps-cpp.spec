@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rmw-fastrtps-cpp
-Version:        9.4.10
-Release:        2%{?dist}
+Version:        9.4.11
+Release:        1%{?dist}
 Summary:        ROS 2 Lyrical rmw_fastrtps_cpp
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rmw_fastrtps-release
-Source0:        https://github.com/ros2-gbp/rmw_fastrtps-release/archive/refs/tags/release/lyrical/rmw_fastrtps_cpp/9.4.10-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rmw_fastrtps-release/archive/refs/tags/release/lyrical/rmw_fastrtps_cpp/9.4.11-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -68,7 +68,7 @@ Implement the ROS middleware interface using eProsima FastRTPS static code
 generation in C++.
 
 %prep
-%autosetup -p1 -n rmw_fastrtps-release-release-lyrical-rmw_fastrtps_cpp-9.4.10-1
+%autosetup -p1 -n rmw_fastrtps-release-release-lyrical-rmw_fastrtps_cpp-9.4.11-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -116,6 +116,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 9.4.11-1
+- Sync with upstream lyrical: 9.4.11.
+
 * Mon Oct 26 2026 Nick Schuetz <nschuetz@redhat.com> - 9.4.10-2
 - Rebuild against Fast DDS 3.6.2-3, which is built with -DSECURITY=ON.
   HAVE_SECURITY changes the layout of public Fast DDS types (participant

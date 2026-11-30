@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-vision-msgs
-Version:        4.2.0
-Release:        2%{?dist}
+Version:        4.3.0
+Release:        1%{?dist}
 Summary:        ROS 2 Lyrical vision_msgs
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/vision_msgs-release
-Source0:        https://github.com/ros2-gbp/vision_msgs-release/archive/refs/tags/release/lyrical/vision_msgs/4.2.0-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/vision_msgs-release/archive/refs/tags/release/lyrical/vision_msgs/4.3.0-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -44,7 +44,7 @@ Messages for interfacing with various computer vision pipelines, such as
 object detectors.
 
 %prep
-%autosetup -p1 -n vision_msgs-release-release-lyrical-vision_msgs-4.2.0-3
+%autosetup -p1 -n vision_msgs-release-release-lyrical-vision_msgs-4.3.0-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -95,6 +95,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Mon Nov 30 2026 Nick Schuetz <nschuetz@redhat.com> - 4.3.0-1
+- Sync with upstream lyrical: 4.3.0.
+
 * Fri Oct 16 2026 Nick Schuetz <nschuetz@redhat.com> - 4.2.0-2
 - Rebuild against rosidl_typesupport_fastrtps 3.9.7. Since 3.9.6 the
   generated code calls cdr_(de)serialize_with_endpoint on nested types, and

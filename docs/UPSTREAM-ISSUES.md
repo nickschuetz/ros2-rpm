@@ -14,24 +14,14 @@ The list is checked manually before each Phase milestone, and we'll add a CI wor
 - **Workaround proposed in the issue**: extend `ASSIMP_CXX_FLAGS` in `rviz_assimp_vendor/CMakeLists.txt` to include `-Wno-error=unused-but-set-variable` (and defensively `-Wno-error=array-bounds` and `-Wno-error=dangling-reference`). Real upstream fix belongs in [`assimp/assimp`](https://github.com/assimp/assimp): drop the dead `qu` variable in `code/AssetLib/MS3D/MS3DLoader.cpp:639`, or stop unconditionally adding `-Werror`.
 - **Status**: awaiting maintainer response on whether they want a PR with the proposed approach or prefer a different fix.
 
-### Fast DDS security plugins fail to build against OpenSSL 4.0 (Fedora 45, rawhide)
-
-- **Project**: [`eProsima/Fast-DDS`](https://github.com/eProsima/Fast-DDS)
-- **Issue**: [#6432](https://github.com/eProsima/Fast-DDS/issues/6432) (build failure with OpenSSL 4.0)
-- **PR with fix**: [#6487](https://github.com/eProsima/Fast-DDS/pull/6487) (opened 2026-07-23 by @amrelsh, open as of 2026-10-26)
-- **Blocks**: `ros-lyrical-fastdds` built with `-DSECURITY=ON` (needed for SROS2 on `rmw_fastrtps_cpp`) on `fedora-45` and `fedora-rawhide`, which ship OpenSSL 4.0.3.
-- **Carried locally**: `specs/lyrical/patches/fastdds/0002-openssl4-const-x509-name.patch` (the PKIDH.cpp and FileProvider.cpp hunks of #6487, with plain `const` instead of `OPENSSL_CONST`).
-- **What lands when fixed**: drop the patch once a `release/lyrical/fastdds/...` bloom tag contains the merge.
-
-### Fast DDS security headers test `OPENSSL_VERSION_NUMBER` before any OpenSSL include (always want `openssl/engine.h`)
-
-- **Project**: [`eProsima/Fast-DDS`](https://github.com/eProsima/Fast-DDS)
-- **Issue we filed**: [#6597](https://github.com/eProsima/Fast-DDS/issues/6597) (filed 2026-10-26 by @nickschuetz)
-- **Blocks**: `ros-lyrical-fastdds` built with `-DSECURITY=ON` on Fedora 44, whose OpenSSL 3.5 is configured `no-engine` and ships no `openssl/engine.h`. `Pkcs11Provider.hpp` and `FileProvider.hpp` do `#if OPENSSL_VERSION_NUMBER < 0x30000000L` before including any OpenSSL header, so the macro is 0 and the pre-3.0 branch is always taken. Present on upstream master as of 2026-10-26.
-- **Carried locally**: `specs/lyrical/patches/fastdds/0003-opensslv-before-version-check.patch` (one `#include <openssl/opensslv.h>` per header). A PR with the same change was offered in the issue; open it if the maintainers want one.
-- **What lands when fixed**: drop the patch once a `release/lyrical/fastdds/...` bloom tag contains the merge.
-
 ## Closed (kept for history)
+
+### Fast DDS security plugins vs. Fedora's OpenSSL (both fixed upstream, in 3.6.3)
+
+- **Project**: [`eProsima/Fast-DDS`](https://github.com/eProsima/Fast-DDS)
+- **OpenSSL 4.0 const `X509_NAME`** (Fedora 45, rawhide): [#6432](https://github.com/eProsima/Fast-DDS/issues/6432), fixed by [#6487](https://github.com/eProsima/Fast-DDS/pull/6487), merged 2026-11-05 (backport to 3.2.x: [#6615](https://github.com/eProsima/Fast-DDS/pull/6615)). We carried it as `0002-openssl4-const-x509-name.patch` from 2026-10-26.
+- **`OPENSSL_VERSION_NUMBER` tested before any OpenSSL include** (Fedora 44's no-engine OpenSSL 3.5 has no `openssl/engine.h`): [#6597](https://github.com/eProsima/Fast-DDS/issues/6597), filed by us 2026-10-26, fixed by [#6618](https://github.com/eProsima/Fast-DDS/pull/6618), merged 2026-11-12 (backport to 3.2.x: [#6622](https://github.com/eProsima/Fast-DDS/pull/6622)). We carried it as `0003-opensslv-before-version-check.patch` from 2026-10-26.
+- **Outcome for this repo**: both fixes are in the `release/lyrical/fastdds/3.6.3-1` bloom tag (Fast DDS v3.6.3, 2026-11-25), so `ros-lyrical-fastdds` 3.6.3-1 drops both patches and keeps only `0001-disable-werror.patch`. Moved here 2026-11-30.
 
 ### `rviz_ogre_vendor` fails on Fedora 44 / CMake 4.x (closed upstream 2026-05-26)
 

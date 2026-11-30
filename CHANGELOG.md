@@ -4,6 +4,16 @@ All user-visible changes to the COPR packages live here. Per-spec `%changelog` e
 
 The format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Sync: rosdistro patch bumps, Fast DDS 3.6.3 drops two local patches], 2026-11-30
+
+### Changed
+
+- **73 specs bumped to current rosdistro** (40 Lyrical, 33 Jazzy), closing upstream drift report #42. Lyrical: `rclcpp` 32.0.4, the `rosidl` family 5.2.2, `rmw` 7.10.3, `rmw_fastrtps_*` 9.4.11, `rmw_cyclonedds_cpp` 4.1.6, `rmw_implementation` 3.1.7, `rosidl_runtime_py` 0.15.3, `fastcdr` 2.3.8, `fastdds` 3.6.3, `gz_cmake_vendor` 0.4.6, `control_msgs` 6.11.0, `vision_msgs` 4.3.0, the rviz chain 15.3.0. Jazzy: `rclcpp` 28.1.23, `rclpy` 7.1.13, the `rosidl` family 4.6.10, `rmw_fastrtps_*` 8.4.5, `rmw_implementation` 2.15.7, `rosidl_runtime_py` 0.13.3, `fastcdr` 2.2.9, `fastrtps` 2.14.8, `control_msgs` 5.11.0, `tracetools` 8.2.7, the rviz chain 14.1.25 (rviz stays deferred on Jazzy; its specs are bumped so the next attempt starts from the current tag). No dependency changes in any bumped package.xml.
+
+### Removed
+
+- **Two local `fastdds` patches.** Upstream merged both OpenSSL fixes ([eProsima/Fast-DDS#6487](https://github.com/eProsima/Fast-DDS/pull/6487) on 2026-11-05 and [#6618](https://github.com/eProsima/Fast-DDS/pull/6618) on 2026-11-12, the latter closing our [#6597](https://github.com/eProsima/Fast-DDS/issues/6597)) and the `3.6.3-1` bloom tag carries them, so `ros-lyrical-fastdds` 3.6.3-1 keeps only `0001-disable-werror.patch`. Both entries moved to the Closed section of `docs/UPSTREAM-ISSUES.md`, which lets the nightly tracker close issue #41.
+
 ## [Docs: link the official Fedora packages], 2026-10-28
 
 ### Docs
