@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-tracetools
-Version:        8.10.2
+Version:        8.10.3
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical tracetools
 
 License:        Apache-2.0
 URL:            https://docs.ros.org/en/rolling/p/tracetools/
-Source0:        https://github.com/ros2-gbp/ros2_tracing-release/archive/refs/tags/release/lyrical/tracetools/8.10.2-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/ros2_tracing-release/archive/refs/tags/release/lyrical/tracetools/8.10.3-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -43,7 +43,7 @@ Requires:       lttng-ust-devel
 Tracing wrapper for ROS 2.
 
 %prep
-%autosetup -p1 -n ros2_tracing-release-release-lyrical-tracetools-8.10.2-1
+%autosetup -p1 -n ros2_tracing-release-release-lyrical-tracetools-8.10.3-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -94,5 +94,8 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 8.10.3-1
+- Sync with upstream lyrical: 8.10.3.
+
 * Tue Jun 02 2026 Nick Schuetz <nschuetz@redhat.com> - 8.10.2-1
 - Initial Fedora COPR build for ROS 2 Lyrical.

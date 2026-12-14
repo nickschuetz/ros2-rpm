@@ -8,6 +8,17 @@ ROS 2 distros are not API-compatible. A user moving from Jazzy to Lyrical replac
 
 SROS2 (DDS Security on Fast DDS, the `sros2` tooling) is available on Lyrical only. A Jazzy workspace that needs secured nodes moves to Lyrical rather than waiting for Jazzy parity, which is not planned (see [`docs/SCOPE.md`](SCOPE.md)).
 
+### Moving to the official Lyrical packages
+
+Open Robotics's official Lyrical packages (released for Fedora 43 x86_64 as of 2026-12-13; see [`RELATED-WORK.md`](RELATED-WORK.md) for the current coverage) install under the same `/opt/ros/lyrical` prefix as this COPR, so the two package sets cannot coexist on one host. The official RPM names also differ from ours: every ROS package ships as `ros-lyrical-<pkg>-runtime` plus `ros-lyrical-<pkg>-devel`, with no bare `ros-lyrical-<pkg>` name. Our `ros-lyrical-<pkg>` maps to their `-runtime` RPM and our `-devel` to their `-devel`; metapackages follow the same rule (`ros-lyrical-ros-base-runtime`, `ros-lyrical-desktop-runtime`).
+
+1. Remove the COPR packages and disable the COPR: `sudo dnf remove 'ros-lyrical-*'` then `sudo dnf copr disable hellaenergy/ros2`. Remove `/etc/profile.d/ros-lyrical.sh` if you enabled it.
+2. Enable the official repository exactly as the [official install guide](https://docs.ros.org/en/lyrical/Get-Started/Installation/RHEL-Install-RPMs.html) describes (it installs `ros2-release`, which carries the repo definition and signing key).
+3. Install the official set, for example `sudo dnf install ros-lyrical-ros-base-runtime`, and add the matching `-devel` RPMs for anything you compile against.
+4. Rebuild your workspace from clean (`rm -rf build install log`); package versions and CMake config paths differ between the two sets.
+
+Fedora 44, Fedora 45 and aarch64 users stay on this COPR until the official build covers their platform.
+
 ### Adding a new distro to the COPR
 
 Gated by the readiness checklist tracked in the pinned GitHub issue (see `CLAUDE.md` → Distro lifecycle policy). Summary of the steps:

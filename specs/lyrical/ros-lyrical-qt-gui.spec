@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-qt-gui
-Version:        2.11.1
+Version:        2.11.2
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical qt_gui
 
 License:        BSD-3-Clause
 URL:            http://ros.org/wiki/qt_gui
-Source0:        https://github.com/ros2-gbp/qt_gui_core-release/archive/refs/tags/release/lyrical/qt_gui/2.11.1-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/qt_gui_core-release/archive/refs/tags/release/lyrical/qt_gui/2.11.2-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -45,7 +45,7 @@ interface based on Qt. It is extensible with Python- and C++-based plugins
 It requires either PyQt or PySide bindings.
 
 %prep
-%autosetup -p1 -n qt_gui_core-release-release-lyrical-qt_gui-2.11.1-1
+%autosetup -p1 -n qt_gui_core-release-release-lyrical-qt_gui-2.11.2-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -93,6 +93,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 2.11.2-1
+- Sync with upstream lyrical: 2.11.2.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 2.11.1-1
 - Sync with upstream lyrical: 2.11.1.
 

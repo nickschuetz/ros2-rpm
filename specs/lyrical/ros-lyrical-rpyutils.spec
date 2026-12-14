@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rpyutils
-Version:        0.7.2
+Version:        0.7.3
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical rpyutils
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rpyutils-release
-Source0:        https://github.com/ros2-gbp/rpyutils-release/archive/refs/tags/release/lyrical/rpyutils/0.7.2-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rpyutils-release/archive/refs/tags/release/lyrical/rpyutils/0.7.3-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -39,7 +39,7 @@ Requires:       python3
 Package containing various utility types and functions for Python
 
 %prep
-%autosetup -p1 -n rpyutils-release-release-lyrical-rpyutils-0.7.2-3
+%autosetup -p1 -n rpyutils-release-release-lyrical-rpyutils-0.7.3-1
 
 # Reduce setup.py's install_requires to ['setuptools'] before the
 # auto-generated buildrequires step runs. The full list typically references
@@ -91,5 +91,8 @@ PYEOF
 %{install_prefix}/share/%{pkg_name}/
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 0.7.3-1
+- Sync with upstream lyrical: 0.7.3.
+
 * Tue Jun 02 2026 Nick Schuetz <nschuetz@redhat.com> - 0.7.2-1
 - Initial Fedora COPR build for ROS 2 Lyrical.

@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rcl-lifecycle
-Version:        9.2.11
+Version:        9.2.12
 Release:        1%{?dist}
 Summary:        ROS 2 Jazzy rcl_lifecycle
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rcl-release
-Source0:        https://github.com/ros2-gbp/rcl-release/archive/refs/tags/release/jazzy/rcl_lifecycle/9.2.11-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rcl-release/archive/refs/tags/release/jazzy/rcl_lifecycle/9.2.12-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -50,7 +50,7 @@ Requires:       ros-jazzy-tracetools
 Package containing a C-based lifecycle implementation
 
 %prep
-%autosetup -p1 -n rcl-release-release-jazzy-rcl_lifecycle-9.2.11-1
+%autosetup -p1 -n rcl-release-release-jazzy-rcl_lifecycle-9.2.12-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -98,6 +98,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 9.2.12-1
+- Sync with upstream jazzy: 9.2.12.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 9.2.11-1
 - Sync with upstream jazzy: 9.2.11.
 
