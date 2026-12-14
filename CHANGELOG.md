@@ -4,6 +4,17 @@ All user-visible changes to the COPR packages live here. Per-spec `%changelog` e
 
 The format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Sync: rosdistro patch bumps, 93 Lyrical and 45 Jazzy specs; official Lyrical status refreshed], 2026-12-13
+
+### Changed
+
+- **138 specs bumped to current rosdistro** (93 Lyrical, 45 Jazzy), closing upstream drift report #44. Lyrical: the `ament_cmake` family 2.8.10, the `rosidl` family 5.2.3, `rosidl_typesupport_fastrtps_*` 3.9.8, `rosidl_generator_py` 0.27.3, `rcutils` 7.1.5, `rcl` family 10.4.6, `rclcpp` family 32.0.7, `rclpy` 10.0.12, `rmw_fastrtps_*` 9.4.12, `rmw_cyclonedds_cpp` 4.1.7, `rmw_implementation` 3.1.8, `tf2` family 0.45.12, `pluginlib` 5.8.6, `class_loader` 2.9.5, `message_filters` 7.4.4, `resource_retriever` 3.9.4, `image_transport` 6.4.11, `tracetools` 8.10.3, `rpyutils` 0.7.3, `launch` family 3.9.10, `launch_ros` and `ros2launch` 0.29.11, the `ros2cli` family 0.40.11, `demo_nodes_*` 0.37.11, the `qt_gui` family 2.11.2, the rviz chain 15.3.2. Jazzy: the `ament_cmake` family 2.5.8, the `rosidl` family 4.6.11, `rcl` family 9.2.12, `rclcpp` family 28.1.24, `rmw_fastrtps_*` 8.4.6, `rmw_implementation` 2.15.8. No dependency changes in any bumped package.xml.
+- **Official Lyrical status refreshed in README, `docs/RELATED-WORK.md` and the Lyrical COPR instructions**: Open Robotics's Lyrical build is in the released `ros2` tier for Fedora 43 x86_64 since 2026-12-04. Still no aarch64, Fedora 44 or Fedora 45 build.
+
+### Added
+
+- **`docs/UPGRADING.md`: "Moving to the official Lyrical packages"**. The official RPMs ship as `-runtime` plus `-devel` pairs with no bare `ros-lyrical-<pkg>` name and share our `/opt/ros/lyrical` prefix, so the section gives the remove-then-install order and the name mapping.
+
 ## [Sync: rosdistro patch bumps, Fast DDS 3.6.3 drops two local patches], 2026-11-30
 
 ### Changed

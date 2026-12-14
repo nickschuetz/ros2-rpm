@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-qt-dotgraph
-Version:        2.11.1
+Version:        2.11.2
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical qt_dotgraph
 
 License:        BSD-3-Clause
 URL:            https://github.com/ros-visualization/qt_gui_core
-Source0:        https://github.com/ros2-gbp/qt_gui_core-release/archive/refs/tags/release/lyrical/qt_dotgraph/2.11.1-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/qt_gui_core-release/archive/refs/tags/release/lyrical/qt_dotgraph/2.11.2-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -42,7 +42,7 @@ Requires:       ros-lyrical-python-qt-binding
 qt_dotgraph provides helpers to work with dot graphs.
 
 %prep
-%autosetup -p1 -n qt_gui_core-release-release-lyrical-qt_dotgraph-2.11.1-1
+%autosetup -p1 -n qt_gui_core-release-release-lyrical-qt_dotgraph-2.11.2-1
 
 # Reduce setup.py's install_requires to ['setuptools'] before the
 # auto-generated buildrequires step runs. The full list typically references
@@ -94,6 +94,9 @@ PYEOF
 %{install_prefix}/share/%{pkg_name}/
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 2.11.2-1
+- Sync with upstream lyrical: 2.11.2.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 2.11.1-1
 - Sync with upstream lyrical: 2.11.1.
 

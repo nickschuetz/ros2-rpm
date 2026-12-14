@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-ament-cmake
-Version:        2.8.9
+Version:        2.8.10
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical ament_cmake
 
 License:        Apache-2.0
 URL:            https://github.com/ament/ament_cmake
-Source0:        https://github.com/ament/ament_cmake/archive/refs/tags/2.8.9.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ament/ament_cmake/archive/refs/tags/2.8.10.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -53,7 +53,7 @@ Requires:       ros-lyrical-ament-cmake-version
 The entry point package for the ament build system in CMake.
 
 %prep
-%autosetup -p1 -n ament_cmake-2.8.9
+%autosetup -p1 -n ament_cmake-2.8.10
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -106,6 +106,9 @@ popd > /dev/null
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 2.8.10-1
+- Sync with upstream lyrical: 2.8.10.
+
 * Sun Oct 25 2026 Nick Schuetz <nschuetz@redhat.com> - 2.8.9-1
 - Sync with upstream lyrical: 2.8.9.
 

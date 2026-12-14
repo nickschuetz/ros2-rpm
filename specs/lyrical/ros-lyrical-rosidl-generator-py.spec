@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-rosidl-generator-py
-Version:        0.27.2
+Version:        0.27.3
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical rosidl_generator_py
 
 License:        Apache-2.0
 URL:            https://github.com/ros2-gbp/rosidl_python-release
-Source0:        https://github.com/ros2-gbp/rosidl_python-release/archive/refs/tags/release/lyrical/rosidl_generator_py/0.27.2-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/rosidl_python-release/archive/refs/tags/release/lyrical/rosidl_generator_py/0.27.3-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -52,7 +52,7 @@ Requires:       ros-lyrical-rpyutils
 Generate the ROS interfaces in Python.
 
 %prep
-%autosetup -p1 -n rosidl_python-release-release-lyrical-rosidl_generator_py-0.27.2-3
+%autosetup -p1 -n rosidl_python-release-release-lyrical-rosidl_generator_py-0.27.3-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -104,5 +104,8 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 0.27.3-1
+- Sync with upstream lyrical: 0.27.3.
+
 * Tue Jun 02 2026 Nick Schuetz <nschuetz@redhat.com> - 0.27.2-1
 - Initial Fedora COPR build for ROS 2 Lyrical.

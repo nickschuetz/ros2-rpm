@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-tf2-msgs
-Version:        0.45.10
-Release:        2%{?dist}
+Version:        0.45.12
+Release:        1%{?dist}
 Summary:        ROS 2 Lyrical tf2_msgs
 
 License:        BSD-3-Clause
 URL:            http://www.ros.org/wiki/tf2_msgs
-Source0:        https://github.com/ros2-gbp/geometry2-release/archive/refs/tags/release/lyrical/tf2_msgs/0.45.10-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/geometry2-release/archive/refs/tags/release/lyrical/tf2_msgs/0.45.12-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -43,7 +43,7 @@ Requires:       ros-lyrical-rosidl-default-runtime
 tf2_msgs
 
 %prep
-%autosetup -p1 -n geometry2-release-release-lyrical-tf2_msgs-0.45.10-1
+%autosetup -p1 -n geometry2-release-release-lyrical-tf2_msgs-0.45.12-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -94,6 +94,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 0.45.12-1
+- Sync with upstream lyrical: 0.45.12.
+
 * Fri Oct 16 2026 Nick Schuetz <nschuetz@redhat.com> - 0.45.10-2
 - Rebuild against rosidl_typesupport_fastrtps 3.9.7. Since 3.9.6 the
   generated code calls cdr_(de)serialize_with_endpoint on nested types, and

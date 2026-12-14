@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-image-transport
-Version:        6.4.10
+Version:        6.4.11
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical image_transport
 
 License:        BSD-3-Clause
 URL:            http://ros.org/wiki/image_transport
-Source0:        https://github.com/ros2-gbp/image_common-release/archive/refs/tags/release/lyrical/image_transport/6.4.10-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/image_common-release/archive/refs/tags/release/lyrical/image_transport/6.4.11-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -54,7 +54,7 @@ compressed formats. Examples (provided by separate plugin packages) include
 JPEG/PNG compression and Theora streaming video.
 
 %prep
-%autosetup -p1 -n image_common-release-release-lyrical-image_transport-6.4.10-1
+%autosetup -p1 -n image_common-release-release-lyrical-image_transport-6.4.11-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -105,6 +105,9 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 6.4.11-1
+- Sync with upstream lyrical: 6.4.11.
+
 * Thu Jun 25 2026 Nick Schuetz <nschuetz@redhat.com> - 6.4.10-1
 - Sync with upstream lyrical: 6.4.10.
 

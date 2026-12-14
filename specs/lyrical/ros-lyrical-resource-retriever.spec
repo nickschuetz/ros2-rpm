@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-resource-retriever
-Version:        3.9.3
+Version:        3.9.4
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical resource_retriever
 
 License:        BSD-3-Clause
 URL:            http://ros.org/wiki/resource_retriever
-Source0:        https://github.com/ros2-gbp/resource_retriever-release/archive/refs/tags/release/lyrical/resource_retriever/3.9.3-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/resource_retriever-release/archive/refs/tags/release/lyrical/resource_retriever/3.9.4-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -49,7 +49,7 @@ be used for any type of data. The resource retriever is based on the the
 libcurl library.
 
 %prep
-%autosetup -p1 -n resource_retriever-release-release-lyrical-resource_retriever-3.9.3-3
+%autosetup -p1 -n resource_retriever-release-release-lyrical-resource_retriever-3.9.4-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -99,5 +99,8 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 3.9.4-1
+- Sync with upstream lyrical: 3.9.4.
+
 * Wed Jun 03 2026 Nick Schuetz <nschuetz@redhat.com> - 3.9.3-1
 - Initial Fedora COPR build for ROS 2 Lyrical.

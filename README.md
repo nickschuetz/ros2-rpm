@@ -4,7 +4,7 @@
 >
 > This is a **development-only** package set. Open Robotics publishes the official ROS 2 packages for Fedora starting with **Lyrical Luth** (the 2026 LTS): see the [official RHEL / Fedora install guide](https://docs.ros.org/en/lyrical/Get-Started/Installation/RHEL-Install-RPMs.html). For production deployments, robotics fleets, or any work that needs vendor-supported, CVE-tracked, official ROS 2 builds, use those.
 >
-> As of 2026-10-28 the official Fedora build covers Fedora 43 on x86_64 and is still in the `ros2-testing` tier. These COPRs exist for developers who want to compile and experiment against ROS 2 on **Fedora 44, 45 and rawhide** or **CentOS Stream 10**, on x86_64 and aarch64, today. Status details and how to re-check them: [`docs/RELATED-WORK.md`](docs/RELATED-WORK.md).
+> As of 2026-12-13 the official Fedora build is in the released `ros2` tier for Fedora 43 on x86_64 (about 1560 packages, each split into a `-runtime` and a `-devel` RPM). There is no official Lyrical build yet for Fedora 43 aarch64, Fedora 44 or Fedora 45. These COPRs exist for developers who want to compile and experiment against ROS 2 on **Fedora 44, 45 and rawhide** or **CentOS Stream 10**, on x86_64 and aarch64, today. Status details and how to re-check them: [`docs/RELATED-WORK.md`](docs/RELATED-WORK.md).
 
 This repo builds two COPRs, both development-only:
 
@@ -120,7 +120,7 @@ Each package carries its own SPDX `License:` field. The default metapackages (`r
 
 ## Related work
 
-- **[Open Robotics official Fedora packages](https://docs.ros.org/en/lyrical/Get-Started/Installation/RHEL-Install-RPMs.html)** (production path): starting with Lyrical Luth (the 2026 LTS); Fedora 43 x86_64 in the testing tier as of 2026-10-28.
+- **[Open Robotics official Fedora packages](https://docs.ros.org/en/lyrical/Get-Started/Installation/RHEL-Install-RPMs.html)** (production path): starting with Lyrical Luth (the 2026 LTS); released for Fedora 43 x86_64 as of 2026-12-13, no aarch64, Fedora 44 or Fedora 45 build yet. Migration notes in [`docs/UPGRADING.md`](docs/UPGRADING.md#moving-to-the-official-lyrical-packages).
 - **[Fedora Robotics SIG](https://gitlab.com/fedora/sigs/robotics)**: pursuing FHS-compliant ROS in Fedora's main repos via `fedros` / `rosfed` on a longer timeline.
 - **[`packages.ros.org`](https://docs.ros.org/en/jazzy/Installation/RHEL-Install-RPMs.html)**: Open Robotics's existing RHEL 9 Jazzy RPMs, today's production path on RHEL.
 

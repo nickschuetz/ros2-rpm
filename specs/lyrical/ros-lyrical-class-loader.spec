@@ -10,13 +10,13 @@
 %endif
 
 Name:           ros-%{ros_distro}-class-loader
-Version:        2.9.4
+Version:        2.9.5
 Release:        1%{?dist}
 Summary:        ROS 2 Lyrical class_loader
 
 License:        BSD-3-Clause
 URL:            http://ros.org/wiki/class_loader
-Source0:        https://github.com/ros2-gbp/class_loader-release/archive/refs/tags/release/lyrical/class_loader/2.9.4-3.tar.gz#/%{pkg_name}-%{version}.tar.gz
+Source0:        https://github.com/ros2-gbp/class_loader-release/archive/refs/tags/release/lyrical/class_loader/2.9.5-1.tar.gz#/%{pkg_name}-%{version}.tar.gz
 
 
 BuildRequires:  cmake
@@ -49,7 +49,7 @@ exported classes without the explicit declaration (i.e. header file) for
 those classes.
 
 %prep
-%autosetup -p1 -n class_loader-release-release-lyrical-class_loader-2.9.4-3
+%autosetup -p1 -n class_loader-release-release-lyrical-class_loader-2.9.5-1
 
 %build
 # Make our previously-installed ROS Python packages discoverable to CMake's
@@ -97,5 +97,8 @@ echo 'tests skipped (see CLAUDE.md / packages.yaml)'
 
 
 %changelog
+* Sun Dec 13 2026 Nick Schuetz <nschuetz@redhat.com> - 2.9.5-1
+- Sync with upstream lyrical: 2.9.5.
+
 * Tue Jun 02 2026 Nick Schuetz <nschuetz@redhat.com> - 2.9.4-1
 - Initial Fedora COPR build for ROS 2 Lyrical.
